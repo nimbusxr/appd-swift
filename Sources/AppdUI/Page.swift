@@ -311,7 +311,7 @@ struct ScreenView: View {
                 .task(id: notice.at) {
                     // (That it takes a moment longer is so until it is answered.)
                     guard notice.what != .waiting else { return }
-                    try? await Task.sleep(for: .seconds(notice.refused ? 5 : 2.6))
+                    try? await Task.sleep(for: .seconds(notice.refused ? 6 : 4))
                     if !Task.isCancelled { app.told() }
                 }
         }
