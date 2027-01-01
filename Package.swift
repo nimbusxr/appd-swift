@@ -20,7 +20,7 @@ let package = Package(
     ],
     targets: [
         .target(name: "Appd"),
-        .binaryTarget(name: "AppdEdge", url: "https://github.com/nimbusxr/appd/releases/download/sdk-v0.1.2026123001/AppdEdge.xcframework.zip", checksum: "e11f0cf0c9a128d70c1c3cb531cf27a7479855a452a716d7e109d0bf55786304"),
+        .binaryTarget(name: "AppdEdge", url: "https://github.com/nimbusxr/appd/releases/download/sdk-v0.1.2026123101/AppdEdge.xcframework.zip", checksum: "db8178b82cee18c794c092ff424de7ee2c5d464d9afe4b1390cb35680a967c66"),
         .target(name: "AppdNode", dependencies: ["Appd", .target(name: "AppdEdge", condition: .when(platforms: [.iOS]))], linkerSettings: [.linkedFramework("Security"), .linkedFramework("SystemConfiguration")]),
         .target(name: "AppdBlocks", dependencies: ["Appd"]),
         .target(name: "AppdCamera", dependencies: ["AppdBlocks"]), .target(name: "AppdMap", dependencies: ["AppdBlocks"]), .target(name: "AppdScene", dependencies: ["AppdBlocks"]),
